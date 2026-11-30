@@ -14,6 +14,7 @@ also on the [Odoo Apps Store](https://apps.odoo.com/apps/modules/browse?author=P
 | | Module | What it does | 17.0 | 18.0 | 19.0 | 20.0 |
 |---|---|---|---|---|---|---|
 | <img src="simple_payment_advance/static/description/icon.png" width="32"> | [Advance Payments](simple_payment_advance/) | Customer deposits and vendor prepayments, applied to invoices later | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/simple_payment_advance) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/18.0/simple_payment_advance) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/19.0/simple_payment_advance) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/20.0/simple_payment_advance) |
+| <img src="simple_crm_checklist/static/description/icon.png" width="32"> | [CRM Stage Checklist](simple_crm_checklist/) | Stage checklists that must be ticked before an opportunity moves on | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/simple_crm_checklist) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/18.0/simple_crm_checklist) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/19.0/simple_crm_checklist) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/20.0/simple_crm_checklist) |
 | <img src="debug_field_copy/static/description/icon.png" width="32"> | [Debug Field Copy](debug_field_copy/) | Copy field names from debug tooltip | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/debug_field_copy) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/18.0/debug_field_copy) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/19.0/debug_field_copy) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/20.0/debug_field_copy) |
 | <img src="debug_logger/static/description/icon.png" width="32"> | [Debug Logger](debug_logger/) | Log create, write, delete and search calls for debugging | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/debug_logger) |  |  |  |
 | <img src="custom_translate/static/description/icon.png" width="32"> | [Easy Translation Override](custom_translate/) | Click any Odoo text and change its translation: draft, apply, revert | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/custom_translate) |  |  |  |
@@ -38,6 +39,12 @@ also on the [Odoo Apps Store](https://apps.odoo.com/apps/modules/browse?author=P
 Customer deposits and vendor prepayments, applied to invoices later
 
 ![Advance Payments](simple_payment_advance/static/description/screenshot_1.png)
+
+### CRM Stage Checklist
+
+Stage checklists that must be ticked before an opportunity moves on
+
+![CRM Stage Checklist](simple_crm_checklist/static/description/screenshot_1.png)
 
 ### Debug Field Copy
 
