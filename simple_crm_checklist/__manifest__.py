@@ -1,0 +1,21 @@
+{
+    "name": "CRM Stage Checklist",
+    "summary": "Stage checklists that must be ticked before an opportunity moves on",
+    "version": "17.0.1.0.0",
+    "category": "Sales/CRM",
+    "website": "https://github.com/Paulius11/odoo-custom-addons",
+    "author": "Paulius Gaizauskas",
+    "maintainers": ["Paulius11"],
+    "support": "paulius.gaizauskas@gmail.com",
+    "license": "LGPL-3",
+    "depends": ["crm"],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/crm_checklist_item_views.xml",
+        "views/crm_stage_views.xml",
+        "views/crm_lead_views.xml",
+    ],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="crm_lead_view_form" model="ir.ui.view">
+        <field name="name">crm.lead.form.simple_crm_checklist</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before">
+                <group
+                    string="Checklist"
+                    name="checklist"
+                    invisible="not checklist_total or type == 'lead'"
+                >
+                    <field name="checklist_item_ids" invisible="1" />
+                    <field name="checklist_total" invisible="1" />
+                    <field
+                        name="checklist_done"
+                        widget="progressbar"
+                        options="{'max_value': 'checklist_total'}"
+                        decoration-success="checklist_done == checklist_total"
+                        nolabel="1"
+                        colspan="2"
+                    />
+                    <field
+                        name="checklist_done_ids"
+                        widget="many2many_checkboxes"
+                        domain="[('id', 'in', checklist_item_ids)]"
+                        context="{'simple_crm_checklist_label': True}"
+                        nolabel="1"
+                        colspan="2"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_case_kanban_view_leads" model="ir.ui.view">
+        <field name="name">crm.lead.kanban.simple_crm_checklist</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads" />
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-name='kanban-box']//field[@name='tag_ids']" position="after">
+                <field name="checklist_total" invisible="1" />
+                <field
+                    name="checklist_done"
+                    widget="progressbar"
+                    options="{'max_value': 'checklist_total'}"
+                    decoration-success="checklist_done == checklist_total"
+                    invisible="not checklist_total"
+                    title="Checklist"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
