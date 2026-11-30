@@ -1,0 +1,80 @@
+<!--
+  Odoo Apps Store page. The store drops <head> and <style>, so every style is an inline
+  style="" attribute; no classes, scripts, web fonts or emoji.
+-->
+<section style="max-width:760px; margin:0 auto; font-family:Inter, 'Segoe UI', Roboto, Arial, sans-serif; color:#1f2937; line-height:1.6;">
+
+  <img src="banner.png" alt="Simple Approvals" style="width:100%; display:block; border-radius:12px;">
+
+  <p style="text-align:center; font-size:18px; color:#4b5563; max-width:600px; margin:28px auto 12px;">
+    Big purchases, quotes or bills should not go out before a manager says yes. Make any
+    button wait for approval, with levels and a full history, on Community.
+  </p>
+
+  <p style="text-align:center; margin:0 0 32px;">
+    <span style="display:inline-block; padding:3px 12px; margin:3px; border-radius:999px; background-color:#f0edf4; color:#6a4c93; font-size:13px; font-weight:600;">Odoo 17.0</span>
+    <span style="display:inline-block; padding:3px 12px; margin:3px; border-radius:999px; background-color:#f0edf4; color:#6a4c93; font-size:13px; font-weight:600;">Community &amp; Enterprise</span>
+    <span style="display:inline-block; padding:3px 12px; margin:3px; border-radius:999px; background-color:#f0edf4; color:#6a4c93; font-size:13px; font-weight:600;">Free &middot; LGPL-3</span>
+  </p>
+
+  <!-- Main functionality first: the screenshot sells the module. -->
+  <h2 style="text-align:center; font-size:22px; font-weight:700; color:#111827; margin:0 0 16px;">See it in action</h2>
+  <img src="screenshot_1.png" alt="To Approve list with three purchase orders waiting, each with vendor, total, Approve and Reject" style="width:100%; display:block; border:1px solid #e5e7eb; border-radius:10px;">
+  <p style="text-align:center; font-size:14px; color:#6b7280; margin:10px 0 40px;">An approver's To Approve list: vendor and total on every row, Approve or Reject in one click.</p>
+
+  <h2 style="text-align:center; font-size:22px; font-weight:700; color:#111827; margin:0 0 20px;">Key features</h2>
+  <div style="display:flex; flex-wrap:wrap; margin:0 -8px 32px;">
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #6a4c93; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">Any button, any document</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">Pick the model and the button from a list: Confirm Order, Post, Validate, Archive. No code.</p>
+    </div>
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #6a4c93; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">Only when it matters</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">A condition decides which documents wait, e.g. total of 5,000 or more. Smaller ones go through at once.</p>
+    </div>
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #6a4c93; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">Approval levels</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">Several rules on one button are levels: manager first, then director. Each level has its own condition.</p>
+    </div>
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #6a4c93; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">Approve or reject in one click</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">Approvers get an activity and a To Approve list with the partner and total. Rejecting asks for a reason.</p>
+    </div>
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #6a4c93; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">The button runs by itself</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">After the last approval the original action runs, e.g. the order is confirmed. A failure is explained in the chatter.</p>
+    </div>
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #6a4c93; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">Full history</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">Who asked, who decided, when and why: on the document's chatter and in the Requests list.</p>
+    </div>
+  </div>
+
+  <img src="screenshot_2.png" alt="Purchase order after clicking Confirm Order: a notice says it was sent for approval" style="width:100%; display:block; border:1px solid #e5e7eb; border-radius:10px;">
+  <p style="text-align:center; font-size:14px; color:#6b7280; margin:10px 0 40px;">Clicking Confirm Order on an 8,000 order sends it for approval instead of confirming it.</p>
+
+  <img src="screenshot_3.png" alt="Chatter of a purchase order: sent for approval, approved by the manager, rejected by the director with a reason" style="width:100%; display:block; border:1px solid #e5e7eb; border-radius:10px;">
+  <p style="text-align:center; font-size:14px; color:#6b7280; margin:10px 0 40px;">The document's chatter tells the whole story; the requester is notified of every decision.</p>
+
+  <img src="screenshot_4.png" alt="Approval rule form: model, button picked from a list, level order, approvers and the condition Total at least 5000" style="width:100%; display:block; border:1px solid #e5e7eb; border-radius:10px;">
+  <p style="text-align:center; font-size:14px; color:#6b7280; margin:10px 0 40px;">A rule: the button to hold, who decides, and when (Total of 5,000 or more).</p>
+
+  <img src="screenshot_5.png" alt="Reject dialog asking for the reason" style="width:100%; display:block; border:1px solid #e5e7eb; border-radius:10px;">
+  <p style="text-align:center; font-size:14px; color:#6b7280; margin:10px 0 40px;">Rejecting asks for a reason, which the requester sees.</p>
+
+  <h2 style="text-align:center; font-size:22px; font-weight:700; color:#111827; margin:0 0 16px;">Get started</h2>
+  <div style="padding:20px 24px; border-left:4px solid #6a4c93; border-radius:8px; background-color:#f0edf4; margin:0 0 32px;">
+    <ol style="margin:0; padding-left:20px; font-size:15px;">
+      <li style="margin:0 0 6px;">Install <b>Simple Approvals</b> from the Apps menu.</li>
+      <li style="margin:0 0 6px;">Go to <b>Approvals &rsaquo; Configuration &rsaquo; Approval Rules</b> and click <b>New</b>: pick the model, the button, the approvers and a condition.</li>
+      <li style="margin:0;">Click that button on a matching document: it waits, and the approvers find it under <b>Approvals &rsaquo; To Approve</b>.</li>
+    </ol>
+  </div>
+
+  <p style="text-align:center; font-size:13px; color:#9ca3af; border-top:1px solid #e5e7eb; padding-top:16px; margin:0;">
+    Free and open source (LGPL-3) by
+    <a href="https://github.com/Paulius11/odoo-custom-addons" style="color:#6a4c93; text-decoration:none;">Paulius Gaizauskas</a>
+    &middot; Questions or bugs:
+    <a href="https://github.com/Paulius11/odoo-custom-addons/issues" style="color:#6a4c93; text-decoration:none;">GitHub issues</a>
+  </p>
+</section>

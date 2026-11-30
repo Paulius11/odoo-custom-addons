@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="simple_approval_rule_view_tree" model="ir.ui.view">
+        <field name="name">simple.approval.rule.tree</field>
+        <field name="model">simple.approval.rule</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle" />
+                <field name="name" />
+                <field name="model_id" />
+                <field name="method" />
+                <field name="domain" />
+                <field name="user_ids" widget="many2many_tags" />
+                <field name="group_id" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="simple_approval_rule_view_form" model="ir.ui.view">
+        <field name="name">simple.approval.rule.form</field>
+        <field name="model">simple.approval.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"
+                    />
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1><field name="name" placeholder="e.g. Manager approval from 5,000" /></h1>
+                    </div>
+                    <group>
+                        <group string="What waits">
+                            <field name="active" invisible="1" />
+                            <field name="model_id" options="{'no_create': True}" />
+                            <field name="model_name" invisible="1" />
+                            <field name="button_options" invisible="1" />
+                            <field
+                                name="method"
+                                widget="simple_approval_button"
+                                invisible="not model_id"
+                            />
+                            <field name="sequence" string="Level order" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                        </group>
+                        <group string="Who decides">
+                            <field name="user_ids" widget="many2many_tags" />
+                            <field name="group_id" />
+                            <div class="text-muted" colspan="2">
+                                Any one of them approves or rejects. Rules on the same
+                                button are levels: a lower level order is asked first.
+                            </div>
+                        </group>
+                    </group>
+                    <group string="Only when" invisible="not model_name">
+                        <field
+                            name="domain"
+                            widget="domain"
+                            options="{'model': 'model_name'}"
+                            nolabel="1"
+                            colspan="2"
+                        />
+                        <div class="text-muted" colspan="2">
+                            e.g. Total greater than or equal to 5000. Leave it on
+                            "Match all records" to hold every document.
+                        </div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="simple_approval_rule_view_search" model="ir.ui.view">
+        <field name="name">simple.approval.rule.search</field>
+        <field name="model">simple.approval.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="model_id" />
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]" />
+                <group expand="0" string="Group By">
+                    <filter string="Model" name="group_model" context="{'group_by': 'model_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="simple_approval_rule_action" model="ir.actions.act_window">
+        <field name="name">Approval Rules</field>
+        <field name="res_model">simple.approval.rule</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Make a button wait for approval</p>
+            <p>
+                Pick a model and its button, e.g. Purchase Order and button_confirm, a condition
+                and the approvers. Rules of the same button are levels, approved in sequence.
+            </p>
+        </field>
+    </record>
+</odoo>

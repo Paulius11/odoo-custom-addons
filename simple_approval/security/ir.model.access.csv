@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rule_user,simple.approval.rule user,model_simple_approval_rule,base.group_user,1,0,0,0
+access_rule_admin,simple.approval.rule admin,model_simple_approval_rule,base.group_system,1,1,1,1
+access_request_user,simple.approval.request user,model_simple_approval_request,base.group_user,1,0,0,0
+access_request_admin,simple.approval.request admin,model_simple_approval_request,base.group_system,1,1,1,1
+access_reject_wizard_user,simple.approval.reject.wizard user,model_simple_approval_reject_wizard,base.group_user,1,1,1,0

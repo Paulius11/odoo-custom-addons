@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="simple_approval_request_view_tree" model="ir.ui.view">
+        <field name="name">simple.approval.request.tree</field>
+        <field name="model">simple.approval.request</field>
+        <field name="arch" type="xml">
+            <tree create="0" decoration-muted="state != 'pending'">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" />
+                </header>
+                <field name="res_name" />
+                <field name="res_summary" />
+                <field name="rule_id" />
+                <field name="requested_by" widget="many2one_avatar_user" />
+                <field name="create_date" string="Requested" />
+                <field name="approver_names" optional="show" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-warning="state == 'pending'"
+                    decoration-success="state == 'approved'"
+                    decoration-danger="state == 'rejected'"
+                />
+                <field name="decided_by" widget="many2one_avatar_user" optional="show" />
+                <field name="decided_date" optional="hide" />
+                <field name="reason" optional="show" />
+                <field name="can_decide" column_invisible="1" />
+                <button
+                    name="action_approve"
+                    type="object"
+                    string="Approve"
+                    icon="fa-check"
+                    class="btn-link text-success"
+                    invisible="not can_decide"
+                />
+                <button
+                    name="action_reject"
+                    type="object"
+                    string="Reject"
+                    icon="fa-times"
+                    class="btn-link text-danger"
+                    invisible="not can_decide"
+                />
+                <button
+                    name="action_open_document"
+                    type="object"
+                    string="Open"
+                    icon="fa-external-link"
+                    class="btn-link"
+                />
+            </tree>
+        </field>
+    </record>
+
+    <record id="simple_approval_request_view_form" model="ir.ui.view">
+        <field name="name">simple.approval.request.form</field>
+        <field name="model">simple.approval.request</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button
+                        name="action_approve"
+                        type="object"
+                        string="Approve"
+                        class="btn-primary"
+                        invisible="not can_decide"
+                    />
+                    <button
+                        name="action_reject"
+                        type="object"
+                        string="Reject"
+                        invisible="not can_decide"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_open_document"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-file-text-o"
+                            string="Document"
+                        />
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="res_name" /></h1>
+                        <div class="text-muted"><field name="res_summary" /></div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="rule_id" />
+                            <field name="approver_names" />
+                            <field name="requested_by" widget="many2one_avatar_user" />
+                            <field name="create_date" string="Requested" />
+                        </group>
+                        <group>
+                            <field name="decided_by" widget="many2one_avatar_user" />
+                            <field name="decided_date" />
+                            <field name="reason" />
+                            <field name="done" />
+                            <field name="can_decide" invisible="1" />
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="simple_approval_request_view_search" model="ir.ui.view">
+        <field name="name">simple.approval.request.search</field>
+        <field name="model">simple.approval.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="res_name" />
+                <field name="rule_id" />
+                <field name="requested_by" />
+                <filter
+                    string="To Decide"
+                    name="to_decide"
+                    domain="[('state', '=', 'pending'), '|', ('rule_id.user_ids', 'in', [uid]), ('rule_id.group_id.users', 'in', [uid])]"
+                />
+                <filter
+                    string="My Requests"
+                    name="mine"
+                    domain="[('requested_by', '=', uid)]"
+                />
+                <separator />
+                <filter string="Waiting" name="pending" domain="[('state', '=', 'pending')]" />
+                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]" />
+                <filter string="Rejected" name="rejected" domain="[('state', '=', 'rejected')]" />
+                <group expand="0" string="Group By">
+                    <filter string="Level" name="group_rule" context="{'group_by': 'rule_id'}" />
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="simple_approval_request_action_to_decide" model="ir.actions.act_window">
+        <field name="name">To Approve</field>
+        <field name="res_model">simple.approval.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_to_decide': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing waits for you</p>
+            <p>Documents held by an approval rule appear here for their approvers.</p>
+        </field>
+    </record>
+
+    <record id="simple_approval_request_action_all" model="ir.actions.act_window">
+        <field name="name">Requests</field>
+        <field name="res_model">simple.approval.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="simple_approval_reject_wizard_view_form" model="ir.ui.view">
+        <field name="name">simple.approval.reject.wizard.form</field>
+        <field name="model">simple.approval.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="reason" placeholder="Why is it rejected?" nolabel="1" />
+                <footer>
+                    <button
+                        name="action_reject"
+                        type="object"
+                        string="Reject"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_root"
+        name="Approvals"
+        web_icon="simple_approval,static/description/icon.png"
+        sequence="60"
+    />
+    <menuitem
+        id="menu_to_decide"
+        parent="menu_root"
+        action="simple_approval_request_action_to_decide"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_all"
+        parent="menu_root"
+        action="simple_approval_request_action_all"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_config"
+        name="Configuration"
+        parent="menu_root"
+        groups="base.group_system"
+        sequence="90"
+    />
+    <menuitem
+        id="menu_rules"
+        parent="menu_config"
+        action="simple_approval_rule_action"
+        sequence="10"
+    />
+</odoo>
