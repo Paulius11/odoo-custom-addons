@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="crm_stage_form" model="ir.ui.view">
+        <field name="name">crm.stage.form.simple_crm_checklist</field>
+        <field name="model">crm.stage</field>
+        <field name="inherit_id" ref="crm.crm_stage_form" />
+        <field name="arch" type="xml">
+            <field name="fold" position="after">
+                <field name="checklist_no_skip" />
+                <field name="checklist_no_back" />
+            </field>
+            <field name="requirements" position="after">
+                <separator string="Checklist" />
+                <div class="text-muted">
+                    An opportunity leaves this stage for a later one only when every point
+                    is ticked.
+                </div>
+                <field name="checklist_item_ids" nolabel="1">
+                    <list editable="bottom">
+                        <field name="sequence" widget="handle" />
+                        <field name="name" />
+                        <field name="hint" />
+                        <field
+                            name="team_ids"
+                            widget="many2many_tags"
+                            options="{'no_create': True}"
+                            optional="show"
+                        />
+                        <field
+                            name="group_ids"
+                            widget="many2many_tags"
+                            options="{'no_create': True}"
+                        />
+                    </list>
+                </field>
+            </field>
+        </field>
+    </record>
+</odoo>

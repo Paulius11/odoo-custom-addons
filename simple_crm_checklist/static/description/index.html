@@ -1,0 +1,74 @@
+<!--
+  Odoo Apps Store page. The store drops <head> and <style>, so every style is an inline
+  style="" attribute; no classes, scripts, web fonts or emoji.
+-->
+<section style="max-width:760px; margin:0 auto; font-family:Inter, 'Segoe UI', Roboto, Arial, sans-serif; color:#1f2937; line-height:1.6;">
+
+  <img src="banner.png" alt="CRM Stage Checklist" style="width:100%; display:block; border-radius:12px;">
+
+  <p style="text-align:center; font-size:18px; color:#4b5563; max-width:600px; margin:28px auto 12px;">
+    Your sales process should not live in people's heads. Give every CRM stage a checklist: an opportunity moves on only when its points are ticked, and some points only a manager can tick.
+  </p>
+
+  <p style="text-align:center; margin:0 0 32px;">
+    <span style="display:inline-block; padding:3px 12px; margin:3px; border-radius:999px; background-color:#e6f0f6; color:#0369a1; font-size:13px; font-weight:600;">Odoo 20.0</span>
+    <span style="display:inline-block; padding:3px 12px; margin:3px; border-radius:999px; background-color:#e6f0f6; color:#0369a1; font-size:13px; font-weight:600;">Community &amp; Enterprise</span>
+    <span style="display:inline-block; padding:3px 12px; margin:3px; border-radius:999px; background-color:#e6f0f6; color:#0369a1; font-size:13px; font-weight:600;">Free &middot; LGPL-3</span>
+  </p>
+
+  <!-- Main functionality first: the screenshot sells the module. -->
+  <h2 style="text-align:center; font-size:22px; font-weight:700; color:#111827; margin:0 0 16px;">See it in action</h2>
+  <img src="screenshot_1.png" alt="CRM pipeline with checklist progress on each card" style="width:100%; display:block; border:1px solid #e5e7eb; border-radius:10px;">
+  <p style="text-align:center; font-size:14px; color:#6b7280; margin:10px 0 40px;">Each card shows how much of its stage's checklist is done.</p>
+
+  <h2 style="text-align:center; font-size:22px; font-weight:700; color:#111827; margin:0 0 20px;">Key features</h2>
+  <div style="display:flex; flex-wrap:wrap; margin:0 -8px 32px;">
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #0369a1; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">Checklist per stage</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">Any number of points per stage, in order, each with a short hint. A point can be limited to some sales teams.</p>
+    </div>
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #0369a1; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">Blocks moving on</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">Dragging a card, the status bar and the Won button all fail while a point is open. The message lists what is missing.</p>
+    </div>
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #0369a1; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">Manager sign-off</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">A point can name groups, e.g. Sales / Administrator. Only their members can tick or untick it.</p>
+    </div>
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #0369a1; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">Pipeline guards</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">Mark a stage Cannot Be Skipped, so deals must stop there, or No Going Back, so later deals cannot return to it.</p>
+    </div>
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #0369a1; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">Progress on every card</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">The pipeline shows done / total for the current stage; the opportunity form shows the checkboxes.</p>
+    </div>
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #0369a1; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">History in the chatter</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">Every tick and untick is posted on the opportunity with who did it and when.</p>
+    </div>
+  </div>
+
+  <img src="screenshot_2.png" alt="Won refused with the open point listed" style="width:100%; display:block; border:1px solid #e5e7eb; border-radius:10px;">
+  <p style="text-align:center; font-size:14px; color:#6b7280; margin:10px 0 40px;">Won is refused while a point of the current stage is open.</p>
+  <img src="screenshot_3.png" alt="Opportunity with its checklist and the ticks in the chatter" style="width:100%; display:block; border:1px solid #e5e7eb; border-radius:10px;">
+  <p style="text-align:center; font-size:14px; color:#6b7280; margin:10px 0 40px;">The opportunity form: the stage's checkboxes, a manager-only point, and every tick in the chatter.</p>
+  <img src="screenshot_4.png" alt="Stage form with its checklist and guards" style="width:100%; display:block; border:1px solid #e5e7eb; border-radius:10px;">
+  <p style="text-align:center; font-size:14px; color:#6b7280; margin:10px 0 40px;">Set up on the stage: its points, who can tick them, and the pipeline guards.</p>
+
+  <h2 style="text-align:center; font-size:22px; font-weight:700; color:#111827; margin:0 0 16px;">Get started</h2>
+  <div style="padding:20px 24px; border-left:4px solid #0369a1; border-radius:8px; background-color:#e6f0f6; margin:0 0 32px;">
+    <ol style="margin:0; padding-left:20px; font-size:15px;">
+      <li style="margin:0 0 6px;">Install <b>CRM Stage Checklist</b> from the Apps menu.</li>
+      <li style="margin:0 0 6px;">Open <b>CRM &rsaquo; Configuration &rsaquo; Checklists</b> and add points: stage, name, an optional hint, teams and <b>Who Can Tick</b>.</li>
+      <li style="margin:0;">Open an opportunity: its stage's points are checkboxes under <b>Checklist</b>. Tick them, then move it to the next stage.</li>
+    </ol>
+  </div>
+
+  <p style="text-align:center; font-size:13px; color:#9ca3af; border-top:1px solid #e5e7eb; padding-top:16px; margin:0;">
+    Free and open source (LGPL-3) by
+    <a href="https://github.com/Paulius11/odoo-custom-addons" style="color:#0369a1; text-decoration:none;">Paulius Gaizauskas</a>
+    &middot; Questions or bugs:
+    <a href="https://github.com/Paulius11/odoo-custom-addons/issues" style="color:#0369a1; text-decoration:none;">GitHub issues</a>
+  </p>
+</section>
