@@ -26,6 +26,7 @@ also on the [Odoo Apps Store](https://apps.odoo.com/apps/modules/browse?author=P
 |  | POS Network Printer | Receipts and kitchen tickets on ESC/POS network printers, no IoT box |  |  | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/19.0/simple_pos_escpos_printer) |  |
 | <img src="language_change/static/description/icon.png" width="32"> | [Quick Language Switcher](language_change/) | Fast language switching from the Odoo interface | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/language_change) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/18.0/language_change) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/19.0/language_change) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/20.0/language_change) |
 | <img src="simple_access_debugger/static/description/icon.png" width="32"> | [Simple Access Debugger](simple_access_debugger/) | Find out why a user can or cannot open a record, read-only | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/simple_access_debugger) |  |  |  |
+| <img src="simple_approval/static/description/icon.png" width="32"> | [Simple Approvals](simple_approval/) | Make any button wait for approval: rules, levels, approve or reject | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/simple_approval) |  |  |  |
 | <img src="simple_online_users/static/description/icon.png" width="32"> | [Simple Online Users](simple_online_users/) | Display online users count in systray | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/simple_online_users) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/18.0/simple_online_users) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/19.0/simple_online_users) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/20.0/simple_online_users) |
 | <img src="simple_scheduled_reports/static/description/icon.png" width="32"> | [Simple Scheduled Reports](simple_scheduled_reports/) | Email any filtered list as a table and Excel file on a schedule | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/simple_scheduled_reports) |  |  |  |
 | <img src="simple_user_menu_sort/static/description/icon.png" width="32"> | [Simple User Menu Sort](simple_user_menu_sort/) | Each user sorts the main app menu in their own order | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/simple_user_menu_sort) |  |  |  |
@@ -99,6 +100,12 @@ Fast language switching from the Odoo interface
 Find out why a user can or cannot open a record, read-only
 
 ![Simple Access Debugger](simple_access_debugger/static/description/screenshot_1.png)
+
+### Simple Approvals
+
+Make any button wait for approval: rules, levels, approve or reject
+
+![Simple Approvals](simple_approval/static/description/screenshot_1.png)
 
 ### Simple Online Users
 
