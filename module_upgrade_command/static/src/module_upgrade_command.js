@@ -1,0 +1,60 @@
+/** @odoo-module **/
+
+import {registry} from "@web/core/registry";
+
+// Kept in English on purpose: the palette fuzzy-matches the typed text against
+// the command name, so a translated name would stop matching "upgrade ...".
+const KEYWORD = "upgrade";
+
+export async function upgradeModule(env, module) {
+    const {action, orm, ui} = env.services;
+    ui.block({message: `Upgrading ${module.name}...`});
+    let result = null;
+    try {
+        result = await orm.call("ir.module.module", "button_immediate_upgrade", [
+            [module.id],
+        ]);
+    } finally {
+        ui.unblock();
+    }
+    // Core answers with an act_url to /web (or a reload to the first root menu),
+    // both of which send the user home; a plain reload keeps the current URL.
+    // Any other action (a pending configuration wizard) still runs.
+    const goesHome =
+        !result ||
+        result.tag === "reload" ||
+        (result.type === "ir.actions.act_url" && result.url === "/web");
+    await action.doAction(
+        goesHome ? {type: "ir.actions.client", tag: "reload"} : result
+    );
+}
+
+export const moduleUpgradeProvider = {
+    async provide(env, {searchValue}) {
+        const [keyword, ...rest] = searchValue.trim().split(/\s+/);
+        if (keyword.toLowerCase() !== KEYWORD || !env.services.user?.isSystem) {
+            return [];
+        }
+        const term = rest.join(" ");
+        const modules = await env.services.orm.searchRead(
+            "ir.module.module",
+            [
+                ["state", "=", "installed"],
+                "|",
+                ["name", "ilike", term],
+                ["shortdesc", "ilike", term],
+            ],
+            ["name", "shortdesc"],
+            {limit: 20, order: "name"}
+        );
+        return modules.map((module) => ({
+            name: `Upgrade ${module.name} (${module.shortdesc})`,
+            action() {
+                // Not awaited: the palette closes and BlockUI shows the progress.
+                upgradeModule(env, module);
+            },
+        }));
+    },
+};
+
+registry.category("command_provider").add("module_upgrade_command", moduleUpgradeProvider);
