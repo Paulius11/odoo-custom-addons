@@ -22,10 +22,12 @@ also on the [Odoo Apps Store](https://apps.odoo.com/apps/modules/browse?author=P
 |  | List View Column Presets | Save the columns of a list view as presets, switch back in one click | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/web_listview_column_presets) |  |  |  |
 | <img src="log_real_ip/static/description/icon.png" width="32"> | [Log Real IP](log_real_ip/) | Show real client IP in the access log when behind a reverse proxy |  | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/18.0/log_real_ip) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/19.0/log_real_ip) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/20.0/log_real_ip) |
 | <img src="mail_lost/static/description/icon.png" width="32"> | [Lost Emails](mail_lost/) | Keep incoming emails that Odoo cannot route, and route them by hand | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/mail_lost) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/18.0/mail_lost) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/19.0/mail_lost) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/20.0/mail_lost) |
+| <img src="module_upgrade_command/static/description/icon.png" width="32"> | [Module Upgrade Command](module_upgrade_command/) | Upgrade modules from the Ctrl+K command palette and stay on the page | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/module_upgrade_command) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/18.0/module_upgrade_command) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/19.0/module_upgrade_command) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/20.0/module_upgrade_command) |
 | <img src="module_version/static/description/icon.png" width="32"> | [Module Version](module_version/) | Display module version, track lifecycle history, and check for App Store updates | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/module_version) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/18.0/module_version) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/19.0/module_version) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/20.0/module_version) |
 |  | POS Network Printer | Receipts and kitchen tickets on ESC/POS network printers, no IoT box |  |  | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/19.0/simple_pos_escpos_printer) |  |
 | <img src="language_change/static/description/icon.png" width="32"> | [Quick Language Switcher](language_change/) | Fast language switching from the Odoo interface | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/language_change) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/18.0/language_change) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/19.0/language_change) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/20.0/language_change) |
 |  | Simple Access Debugger | Find out why a user can or cannot open a record, read-only | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/simple_access_debugger) |  |  |  |
+|  | Simple Approvals | Make any button wait for approval: rules, levels, approve or reject | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/simple_approval) |  |  |  |
 | <img src="simple_online_users/static/description/icon.png" width="32"> | [Simple Online Users](simple_online_users/) | Display online users count in systray | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/simple_online_users) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/18.0/simple_online_users) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/19.0/simple_online_users) | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/20.0/simple_online_users) |
 |  | Simple Scheduled Reports | Email any filtered list as a table and Excel file on a schedule | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/simple_scheduled_reports) |  |  |  |
 |  | Simple User Menu Sort | Each user sorts the main app menu in their own order | [✓](https://github.com/Paulius11/odoo-custom-addons/tree/17.0/simple_user_menu_sort) |  |  |  |
@@ -63,6 +65,12 @@ Show real client IP in the access log when behind a reverse proxy
 Keep incoming emails that Odoo cannot route, and route them by hand
 
 ![Lost Emails](mail_lost/static/description/screenshot_1.png)
+
+### Module Upgrade Command
+
+Upgrade modules from the Ctrl+K command palette and stay on the page
+
+![Module Upgrade Command](module_upgrade_command/static/description/screenshot_1.png)
 
 ### Module Version
 
