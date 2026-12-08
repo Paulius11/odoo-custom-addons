@@ -1,5 +1,9 @@
 # Release notes
 
+## 17.0.4.1.3
+
+- When translation mode is on, its top-bar icon shows on a white tile instead of turning green, which was hard to see.
+
 ## 17.0.4.1.2
 
 - Translation mode lists every place a text appears; it stopped at 60, so a common word like "Name" could miss the label you clicked.

@@ -3,9 +3,10 @@
     <t t-name="custom_translate.TranslationModeSystray">
         <div t-if="translationMode.isTranslator" class="o_translation_mode_systray">
             <button class="o_nav_entry border-0"
+                    t-att-class="{'o_translation_mode_on': state.enabled}"
                     t-on-click="() => translationMode.toggle()"
                     t-att-title="title">
-                <i t-attf-class="fa fa-lg fa-pencil-square-o #{state.enabled ? 'text-success' : ''}"/>
+                <i class="fa fa-lg fa-pencil-square-o"/>
                 <span t-if="state.pending" class="o_translation_mode_badge badge rounded-pill text-bg-info" t-esc="state.pending"/>
             </button>
         </div>

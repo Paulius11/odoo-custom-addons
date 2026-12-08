@@ -18,6 +18,14 @@
     border: 1px solid var(--bs-border-color, #dee2e6);
 }
 
+// mode on: inverted entry, plain to see on the navbar (green on purple was not)
+.o_main_navbar .o_translation_mode_systray .o_translation_mode_on {
+    &, &:hover, &:focus {
+        background-color: $white;
+        color: $o-navbar-background;
+    }
+}
+
 .o_translation_mode_systray .o_translation_mode_badge {
     position: absolute;
     top: 0;
