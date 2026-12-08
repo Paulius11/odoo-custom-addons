@@ -821,10 +821,10 @@ msgstr "Išjungti vertimo režimą"
 #: model_terms:ir.actions.act_window,help:custom_translate.action_translation_override
 msgid ""
 "Type a new translation in Terms, or turn on translation mode\n"
-"               (the language icon in the top bar) and click any text."
+"               (the pencil icon in the top bar) and click any text."
 msgstr ""
 "Įrašykite naują vertimą skiltyje Terminai arba įjunkite vertimo režimą "
-"(kalbos piktograma viršutinėje juostoje) ir spustelėkite bet kurį tekstą."
+"(pieštuko piktograma viršutinėje juostoje) ir spustelėkite bet kurį tekstą."
 
 #. module: custom_translate
 #: model_terms:ir.ui.view,arch_db:custom_translate.view_translation_term_tree

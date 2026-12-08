@@ -172,7 +172,7 @@
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No changed terms yet</p>
             <p>Type a new translation in Terms, or turn on translation mode
-               (the language icon in the top bar) and click any text.</p>
+               (the pencil icon in the top bar) and click any text.</p>
         </field>
     </record>
 

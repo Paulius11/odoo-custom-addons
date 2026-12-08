@@ -1,5 +1,10 @@
 # Release notes
 
+## 17.0.4.1.1
+
+- The translation-mode icon in the top bar lines up with the other icons and uses their color.
+- The translation-mode icon is now a pencil, so it no longer looks like a language switcher.
+
 ## 17.0.4.1.0
 
 - Code-term changes reach every worker of a multi-worker server, and stay within their own database.

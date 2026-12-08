@@ -16,7 +16,7 @@ developers or a restart. Every change can be undone.
 
 ## Features
 
-- **Translation mode**: the language icon in the top bar turns it on; click any text, see every
+- **Translation mode**: the pencil icon in the top bar turns it on; click any text, see every
   place it appears, tick the ones to change.
 - **Every kind of text**: Python and JavaScript messages, menus, field labels, selection values,
   view text and action names.
@@ -30,7 +30,7 @@ developers or a restart. Every change can be undone.
 
 ## Usage
 
-1. Click the language icon in the top bar: the bar at the bottom says *Translation mode*.
+1. Click the pencil icon in the top bar: the bar at the bottom says *Translation mode*.
 2. Click a text, for example a field label. The popup lists every place with that text and
    ticks the one you clicked; type the new translation and click **Save draft**.
 3. Click **Apply** in the bar: the page reloads with the new text. **Translate › History**
