@@ -52,10 +52,15 @@ export function hintOf(el) {
     if (el.closest(".o_main_navbar")) {
         return { area: "menu" };
     }
+    // inside a sub-list (one2many/many2many) the text belongs to that list's model
+    const x2many = el
+        .closest(".o_field_x2many")
+        ?.closest(".o_field_widget[name]")
+        ?.getAttribute("name");
     if (el.closest(".o_form_label, .o_list_table thead, label")) {
-        return { area: "label" };
+        return { area: "label", x2many };
     }
-    return {};
+    return { x2many };
 }
 
 export class TranslationModeOverlay extends Component {

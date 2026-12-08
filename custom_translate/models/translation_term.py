@@ -207,9 +207,14 @@ class TranslationTerm(models.Model):
                 ("source", "=", text),
                 ("override_id.value", "=", text),
             ],
-            limit=60,
         )
         hint = hint or {}
+        # a click inside a sub-list is about that list's model, not the form's
+        x2many = model in self.env and self.env[model]._fields.get(
+            str(hint.get("x2many") or "")
+        )
+        if x2many and x2many.relational:
+            model = x2many.comodel_name
 
         def suggested(t):
             if hint.get("menu_id"):

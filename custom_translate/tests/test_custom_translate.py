@@ -212,6 +212,25 @@ class TestCustomTranslate(TransactionCase):
         self.assertEqual([f["source"] for f in found], ["Find me please"])
         self.assertTrue(found[0]["suggested"])
 
+    def test_find_terms_every_place_and_sublist_model(self):
+        for i in range(70):
+            self._term("code", f"CT place {i}", "Daug vietų")
+        own, sub = (
+            self._term("db", "CT", "Daug vietų", "ir.model.fields", "field_description", i)
+            for i in (1, 2)
+        )
+        own.location = "Field label: res.partner.name"
+        sub.location = "Field label: res.users.login"
+        self.env["ir.config_parameter"].set_param(
+            f"custom_translate.terms.{LANG}", self.Term._modules_fingerprint()
+        )
+        # header of the partner form's user_ids list: a res.users label
+        found = self.Term.find_terms(
+            "Daug vietų", LANG, "res.partner", {"area": "label", "x2many": "user_ids"}
+        )
+        self.assertEqual(len(found), 72)
+        self.assertEqual([f["id"] for f in found if f["suggested"]], [sub.id])
+
     def test_flow_as_translator(self):
         user = new_test_user(
             self.env,

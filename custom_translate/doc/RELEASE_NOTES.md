@@ -1,5 +1,10 @@
 # Release notes
 
+## 17.0.4.1.2
+
+- Translation mode lists every place a text appears; it stopped at 60, so a common word like "Name" could miss the label you clicked.
+- Clicking a column header or value in a sub-list pre-ticks that list's own field, not the form's.
+
 ## 17.0.4.1.1
 
 - The translation-mode icon in the top bar lines up with the other icons and uses their color.
