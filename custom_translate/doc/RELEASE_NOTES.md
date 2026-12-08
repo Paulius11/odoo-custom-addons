@@ -1,5 +1,10 @@
 # Release notes
 
+## 17.0.4.1.4
+
+- When translation mode is on, its top-bar icon sits on a small white chip instead of a full-height white tile.
+- The draft count next to the icon is no longer cut off at the top; it looks like the other top-bar counters.
+
 ## 17.0.4.1.3
 
 - When translation mode is on, its top-bar icon shows on a white tile instead of turning green, which was hard to see.

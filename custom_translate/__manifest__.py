@@ -1,7 +1,7 @@
 {
     "name": "Easy Translation Override",
     "summary": "Click any Odoo text and change its translation: draft, apply, revert",
-    "version": "17.0.4.1.3",
+    "version": "17.0.4.1.4",
     "category": "Extra Tools",
     "website": "https://github.com/Paulius11/odoo-custom-addons",
     "author": "Paulius Gaizauskas",

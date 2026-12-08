@@ -7,7 +7,7 @@
                     t-on-click="() => translationMode.toggle()"
                     t-att-title="title">
                 <i class="fa fa-lg fa-pencil-square-o"/>
-                <span t-if="state.pending" class="o_translation_mode_badge badge rounded-pill text-bg-info" t-esc="state.pending"/>
+                <span t-if="state.pending" class="badge rounded-pill" t-esc="state.pending"/>
             </button>
         </div>
     </t>
