@@ -1,7 +1,7 @@
 {
     "name": "Module Upgrade Command",
     "summary": "Upgrade modules from the Ctrl+K command palette and stay on the page",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Technical",
     "website": "https://github.com/Paulius11/odoo-custom-addons",
     "author": "Paulius Gaizauskas",

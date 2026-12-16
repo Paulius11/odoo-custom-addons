@@ -3,10 +3,10 @@ import {patchWithCleanup} from "@web/../tests/web_test_helpers";
 import {user} from "@web/core/user";
 import {
     listCommands,
-    upgradeModule,
+    upgradeModules,
 } from "@module_upgrade_command/module_upgrade_command";
 
-/** A fake env that records every service call in `calls` */
+/** A fake env that records every service call in `calls`; `modules` may be a function of the domain */
 function makeEnv({modules = [], upgradeResult = null, upgradeError = null}) {
     const calls = [];
     const env = {
@@ -14,7 +14,7 @@ function makeEnv({modules = [], upgradeResult = null, upgradeError = null}) {
             orm: {
                 async searchRead(...args) {
                     calls.push(["searchRead", ...args]);
-                    return modules;
+                    return typeof modules === "function" ? modules(args[1]) : modules;
                 },
                 async call(...args) {
                     calls.push(["call", ...args]);
@@ -39,6 +39,7 @@ function makeEnv({modules = [], upgradeResult = null, upgradeError = null}) {
 }
 
 const MODULE = {id: 7, name: "sale", shortdesc: "Sales"};
+const STOCK = {id: 9, name: "stock", shortdesc: "Inventory"};
 const RELOAD = {type: "ir.actions.client", tag: "reload"};
 
 describe("module_upgrade_command", () => {
@@ -68,6 +69,7 @@ describe("module_upgrade_command", () => {
         expect(model).toBe("ir.module.module");
         expect(domain).toEqual([
             ["state", "=", "installed"],
+            ["id", "not in", []],
             "|",
             ["name", "ilike", "sales team"],
             ["shortdesc", "ilike", "sales team"],
@@ -80,7 +82,7 @@ describe("module_upgrade_command", () => {
             {type: "ir.actions.client", tag: "reload", params: {menu_id: 1}},
         ]) {
             const {env, calls} = makeEnv({upgradeResult});
-            await upgradeModule(env, MODULE);
+            await upgradeModules(env, [MODULE]);
             expect(calls).toEqual([
                 ["block"],
                 ["call", "ir.module.module", "button_immediate_upgrade", [[7]]],
@@ -93,15 +95,60 @@ describe("module_upgrade_command", () => {
     test("a configuration wizard after the upgrade still opens", async () => {
         const wizard = {type: "ir.actions.act_window", res_model: "res.config", target: "new"};
         const {env, calls} = makeEnv({upgradeResult: wizard});
-        await upgradeModule(env, MODULE);
+        await upgradeModules(env, [MODULE]);
         expect(calls.at(-1)).toEqual(["doAction", wizard]);
     });
 
     test("a failed upgrade unblocks the screen and keeps the error", async () => {
         const {env, calls} = makeEnv({upgradeError: new Error("boom")});
-        await expect(upgradeModule(env, MODULE)).rejects.toThrow(/boom/);
+        await expect(upgradeModules(env, [MODULE])).rejects.toThrow(/boom/);
         expect(calls.map((c) => c[0])).toEqual(["block", "call", "unblock"], {
             message: "no page change after an error",
         });
+    });
+
+    test("names before the last comma are exact, the last one is searched", async () => {
+        patchWithCleanup(user, {isSystem: true});
+        const {env, calls} = makeEnv({
+            modules: (domain) => (domain.some((leaf) => leaf[1] === "in") ? [MODULE] : [STOCK]),
+        });
+        const commands = await listCommands(env, "upgrade sale ,, sale, inv");
+        expect(commands.map((c) => c.name)).toEqual(["Upgrade sale, stock (Inventory)"]);
+        expect(calls[0][2]).toEqual([
+            ["state", "=", "installed"],
+            ["name", "in", ["sale"]],
+        ]);
+        expect(calls[1][2]).toEqual([
+            ["state", "=", "installed"],
+            ["id", "not in", [7]],
+            "|",
+            ["name", "ilike", "inv"],
+            ["shortdesc", "ilike", "inv"],
+        ]);
+    });
+
+    test("the command keeps the typed order of the names", async () => {
+        patchWithCleanup(user, {isSystem: true});
+        const MAIL = {id: 3, name: "mail", shortdesc: "Discuss"};
+        const {env} = makeEnv({
+            modules: (domain) => (domain.some((leaf) => leaf[1] === "in") ? [MAIL, STOCK] : [MODULE]),
+        });
+        const commands = await listCommands(env, "upgrade stock, mail, sal");
+        expect(commands.map((c) => c.name)).toEqual(["Upgrade stock, mail, sale (Sales)"]);
+    });
+
+    test("an unknown name before a comma lists nothing", async () => {
+        patchWithCleanup(user, {isSystem: true});
+        const {env, calls} = makeEnv({modules: [MODULE]});
+        const commands = await listCommands(env, "upgrade sale, nosuch, st");
+        expect(commands).toEqual([]);
+        expect(calls.length).toBe(1, {message: "no search for the last name"});
+    });
+
+    test("several modules upgrade in one call", async () => {
+        const {env, calls} = makeEnv({});
+        await upgradeModules(env, [MODULE, STOCK]);
+        expect(calls[1]).toEqual(["call", "ir.module.module", "button_immediate_upgrade", [[7, 9]]]);
+        expect(calls.at(-1)).toEqual(["doAction", RELOAD]);
     });
 });

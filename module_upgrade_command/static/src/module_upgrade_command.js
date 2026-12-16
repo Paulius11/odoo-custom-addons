@@ -5,14 +5,15 @@ import {useEnv} from "@web/owl2/utils";
 // Kept in English on purpose: the palette fuzzy-matches the typed text against
 // the command name, so a translated name would stop matching "upgrade ...".
 const KEYWORD = "upgrade";
+const FIELDS = ["name", "shortdesc"];
 
-export async function upgradeModule(env, module) {
+export async function upgradeModules(env, modules) {
     const {action, orm, ui} = env.services;
-    ui.block({message: `Upgrading ${module.name}...`});
+    ui.block({message: `Upgrading ${modules.map((m) => m.name).join(", ")}...`});
     let result = null;
     try {
         result = await orm.call("ir.module.module", "button_immediate_upgrade", [
-            [module.id],
+            modules.map((m) => m.id),
         ]);
     } finally {
         ui.unblock();
@@ -34,25 +35,50 @@ export async function listCommands(env, searchValue) {
     if (keyword.toLowerCase() !== KEYWORD || !user.isSystem) {
         return [];
     }
-    const term = rest.join(" ");
-    const modules = await env.services.orm.searchRead(
+    const {orm} = env.services;
+    // "upgrade sale, stock, acc": the names before the last comma must be exact
+    // installed names, the last one is searched like a single module.
+    const parts = rest.join(" ").split(",").map((part) => part.trim());
+    const term = parts.pop();
+    const names = [...new Set(parts.filter(Boolean))];
+    let picked = [];
+    if (names.length) {
+        const found = await orm.searchRead(
+            "ir.module.module",
+            [
+                ["state", "=", "installed"],
+                ["name", "in", names],
+            ],
+            FIELDS
+        );
+        // Typed order: the palette drops commands whose name does not match it
+        picked = names.map((name) => found.find((m) => m.name === name));
+        if (picked.includes(undefined)) {
+            return [];
+        }
+    }
+    const modules = await orm.searchRead(
         "ir.module.module",
         [
             ["state", "=", "installed"],
+            ["id", "not in", picked.map((m) => m.id)],
             "|",
             ["name", "ilike", term],
             ["shortdesc", "ilike", term],
         ],
-        ["name", "shortdesc"],
+        FIELDS,
         {limit: 20, order: "name"}
     );
-    return modules.map((module) => ({
-        name: `Upgrade ${module.name} (${module.shortdesc})`,
-        action() {
-            // Not awaited: the palette closes and BlockUI shows the progress.
-            upgradeModule(env, module);
-        },
-    }));
+    return modules.map((module) => {
+        const selected = [...picked, module];
+        return {
+            name: `Upgrade ${selected.map((m) => m.name).join(", ")} (${module.shortdesc})`,
+            action() {
+                // Not awaited: the palette closes and BlockUI shows the progress.
+                upgradeModules(env, selected);
+            },
+        };
+    });
 }
 
 export const moduleUpgradeProvider = {
