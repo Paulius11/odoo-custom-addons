@@ -22,6 +22,7 @@ server restart. With this module you type the command inside Odoo instead: **Ctr
 - **Upgrade from any screen**: the command palette works everywhere, so there is no trip to the Apps menu.
 - **Stay on the same page**: after the upgrade the screen you were on reloads, ready for the next upgrade.
 - **Find by name or title**: type part of the technical name or of the app title; only installed modules are listed.
+- **Several modules at once**: separate technical names with commas, e.g. `upgrade sale, stock`; they upgrade in one run.
 - **Administrators only**: only Settings administrators see the upgrade commands; other users' palette is unchanged.
 
 ## Usage
@@ -30,6 +31,8 @@ server restart. With this module you type the command inside Odoo instead: **Ctr
 2. Type **upgrade** and part of the module name, e.g. `upgrade sale`.
 3. Pick the module and press **Enter**: the screen waits while the module upgrades, then the
    same page reloads. If the upgrade opens a configuration wizard, the wizard opens as usual.
+4. To upgrade several modules, type their exact technical names separated by commas, e.g.
+   `upgrade sale, stock, acc`; the last name is searched as in step 2.
 
 ## Configuration
 
