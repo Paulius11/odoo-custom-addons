@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_pos_printer_form" model="ir.ui.view">
+        <field name="name">pos.printer.form.escpos</field>
+        <field name="model">pos.printer</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_printer_form" />
+        <field name="arch" type="xml">
+            <!-- Core hides the type while ePoS is the only one -->
+            <field name="printer_type" position="attributes">
+                <attribute name="invisible">False</attribute>
+            </field>
+            <field name="printer_ip" position="attributes">
+                <attribute
+                    name="invisible"
+                    separator=" and "
+                    add="printer_type != 'escpos_network'"
+                />
+                <attribute
+                    name="required"
+                    separator=" or "
+                    add="printer_type == 'escpos_network'"
+                />
+            </field>
+            <field name="printer_ip" position="after">
+                <field
+                    name="escpos_port"
+                    options="{'enable_formatting': false}"
+                    invisible="printer_type != 'escpos_network'"
+                    required="printer_type == 'escpos_network'"
+                />
+            </field>
+            <!-- Local Network Access is for the browser talking to the printer; here the server does -->
+            <field name="use_lna" position="attributes">
+                <attribute name="invisible">printer_type == 'escpos_network'</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>
