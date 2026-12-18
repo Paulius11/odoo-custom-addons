@@ -1,6 +1,11 @@
 ## Module simple_pos_escpos_printer
 
 #### 18.12.2026
+#### Version 20.0.1.0.3
+#### BUGFIX
+- Other apps' JavaScript unit tests no longer fail when this app is installed.
+
+#### 18.12.2026
 #### Version 20.0.1.0.2
 #### PORT
 - Ported to Odoo 20.0: a printer type next to ePoS, set up with Odoo's own address, paper size,
