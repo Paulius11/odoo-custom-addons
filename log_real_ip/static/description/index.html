@@ -1,0 +1,54 @@
+<section style="max-width:760px; margin:0 auto; font-family:Inter, 'Segoe UI', Roboto, Arial, sans-serif; color:#1f2937; line-height:1.6;">
+
+  <img src="banner.png" alt="Log Real IP" style="width:100%; display:block; border-radius:12px;">
+
+  <p style="text-align:center; font-size:18px; color:#4b5563; max-width:600px; margin:28px auto 12px;">
+    Behind nginx or another reverse proxy, Odoo's access log shows the proxy's address on every line. This module logs the visitor's real IP instead.
+  </p>
+
+  <p style="text-align:center; margin:0 0 32px;">
+    <span style="display:inline-block; padding:3px 12px; margin:3px; border-radius:999px; background-color:#e9eef2; color:#23507a; font-size:13px; font-weight:600;">Odoo 17.0</span>
+    <span style="display:inline-block; padding:3px 12px; margin:3px; border-radius:999px; background-color:#e9eef2; color:#23507a; font-size:13px; font-weight:600;">Community &amp; Enterprise</span>
+    <span style="display:inline-block; padding:3px 12px; margin:3px; border-radius:999px; background-color:#e9eef2; color:#23507a; font-size:13px; font-weight:600;">Free &middot; LGPL-3</span>
+  </p>
+
+  <h2 style="text-align:center; font-size:22px; font-weight:700; color:#111827; margin:0 0 16px;">See it in action</h2>
+  <img src="screenshot_1.png" alt="Odoo access log before and after" style="width:100%; display:block; border:1px solid #e5e7eb; border-radius:10px;">
+  <p style="text-align:center; font-size:14px; color:#6b7280; margin:10px 0 40px;">The same request through a proxy, logged without and with the module.</p>
+
+  <h2 style="text-align:center; font-size:22px; font-weight:700; color:#111827; margin:0 0 20px;">Key features</h2>
+  <div style="display:flex; flex-wrap:wrap; margin:0 -8px 32px;">
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #23507a; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">Real client IP</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">Logs the X-Forwarded-For entry your proxy added, not the ones a client can fake.</p>
+    </div>
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #23507a; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">nginx fallback</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">Uses X-Real-IP when X-Forwarded-For is missing.</p>
+    </div>
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #23507a; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">Only with proxy mode</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">Active only when Odoo runs with proxy_mode = True. Your proxy must set X-Forwarded-For, and Odoo's port must be closed to direct access.</p>
+    </div>
+    <div style="flex:1 1 300px; margin:8px; padding:18px 20px; border:1px solid #e5e7eb; border-top:4px solid #23507a; border-radius:10px; background-color:#ffffff;">
+      <h3 style="font-size:16px; font-weight:700; color:#111827; margin:0 0 6px;">No overhead</h3>
+      <p style="font-size:14px; color:#4b5563; margin:0;">A small patch at startup: no tables, no settings, no extra queries.</p>
+    </div>
+  </div>
+
+  <h2 style="text-align:center; font-size:22px; font-weight:700; color:#111827; margin:0 0 16px;">Get started</h2>
+  <div style="padding:20px 24px; border-left:4px solid #23507a; border-radius:8px; background-color:#e9eef2; margin:0 0 32px;">
+    <ol style="margin:0; padding-left:20px; font-size:15px;">
+      <li style="margin:0 0 6px;">Set <b>proxy_mode = True</b> in your <b>odoo.conf</b>.</li>
+      <li style="margin:0 0 6px;">Install <b>Log Real IP</b> from the Apps menu.</li>
+      <li style="margin:0;">Restart Odoo: new log lines show the visitor's IP.</li>
+    </ol>
+  </div>
+
+  <p style="text-align:center; font-size:13px; color:#9ca3af; border-top:1px solid #e5e7eb; padding-top:16px; margin:0;">
+    Free and open source (LGPL-3) by
+    <a href="https://github.com/Paulius11/odoo-custom-addons" style="color:#23507a; text-decoration:none;">Paulius Gaizauskas</a>
+    &middot; Questions or bugs:
+    <a href="https://github.com/Paulius11/odoo-custom-addons/issues" style="color:#23507a; text-decoration:none;">GitHub issues</a>
+  </p>
+</section>

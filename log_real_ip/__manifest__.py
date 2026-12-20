@@ -1,0 +1,15 @@
+{
+    "name": "Log Real IP",
+    "version": "17.0.1.0.2",
+    "category": "Technical",
+    "summary": "Show real client IP in werkzeug logs when behind a reverse proxy",
+    "author": "Paulius Gaizauskas",
+    "website": "https://github.com/Paulius11/odoo-custom-addons",
+    "support": "paulius.gaizauskas@gmail.com",
+    "license": "LGPL-3",
+    "depends": ["base"],
+    "images": ["static/description/banner.png", "static/description/icon.png"],
+    "installable": True,
+    "auto_install": False,
+    "application": False,
+}
